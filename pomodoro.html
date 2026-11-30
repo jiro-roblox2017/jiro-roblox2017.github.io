@@ -30,10 +30,12 @@
       height: 100vh !important;
     }
 
-    /* フルスクリーン時はヘッダーと下部の動画・設定画面を非表示にしてタイマーに完全没入 */
+    /* フルスクリーン時はヘッダー・旧サイト案内バナー・下部の動画/設定を非表示にしてタイマーに完全没入 */
     :fullscreen .header-group,
+    :fullscreen .legacy-notice-bar,
     :fullscreen .video-section,
     :-webkit-full-screen .header-group,
+    :-webkit-full-screen .legacy-notice-bar,
     :-webkit-full-screen .video-section {
       display: none !important;
     }
@@ -68,6 +70,57 @@
 
     body.break-mode {
       background-color: var(--bg-break);
+    }
+
+    /* --- 旧サイト向け・改良版誘導バナー（フルスクリーン時以外常時表示） --- */
+    .legacy-notice-bar {
+      background: linear-gradient(90deg, rgba(247, 151, 29, 0.18) 0%, rgba(20, 20, 20, 0.96) 50%, rgba(247, 151, 29, 0.18) 100%);
+      border-bottom: 1px solid rgba(247, 151, 29, 0.45);
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      z-index: 90;
+    }
+
+    .legacy-badge {
+      background-color: var(--accent-orange);
+      color: #000000;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .legacy-text {
+      color: #f0f0f0;
+      line-height: 1.4;
+    }
+
+    .legacy-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--accent-orange);
+      color: #000000;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .legacy-cta-link:hover {
+      background-color: var(--accent-orange-hover);
+      transform: translateY(-1px);
     }
 
     /* --- 初回アクセス時・下部スクロール誘導サイン --- */
@@ -492,7 +545,7 @@
 
     /* --- セクション1：タイマーエリア --- */
     .timer-section {
-      min-height: calc(100vh - 84px);
+      min-height: calc(100vh - 120px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -869,6 +922,13 @@
 
   <!-- 共通ヘッダー自動読み込みプレースホルダー -->
   <div id="header-placeholder"></div>
+
+  <!-- 旧サイト向け・改良版誘導バナー（フルスクリーン時以外常時表示） -->
+  <div class="legacy-notice-bar" id="legacyNoticeBar" role="region" aria-label="改良版のご案内">
+    <span class="legacy-badge">NEW / 改良版</span>
+    <span class="legacy-text">こちらは旧ページです。機能とUIを強化した改良版（pomodoropro）はこちらを使ってみてください！</span>
+    <a class="legacy-cta-link" href="https://jiro-roblox2017.github.io/pomodoropro/" target="_blank" rel="noopener noreferrer">改良版を開く →</a>
+  </div>
 
   <!-- タイマーエリア -->
   <section class="timer-section">
